@@ -1,6 +1,6 @@
 package com.taskflow.infraestructure.controllers;
 
-import com.taskflow.application.usecases.CrearTareaCasoUso;
+import com.taskflow.application.usecases.CrearTareasCasoUso;
 import com.taskflow.domain.model.Tarea;
 import com.taskflow.infraestructure.controllers.dto.CrearTareaRequest;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class TareaControlador {
 
-    private final CrearTareaCasoUso crearTareaCasoUso;
+    private final CrearTareasCasoUso crearTareaCasoUso;
 
     @PostMapping
     public ResponseEntity<Tarea> crearTarea(@RequestBody CrearTareaRequest peticion, Authentication autenticacion) {

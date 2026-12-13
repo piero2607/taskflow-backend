@@ -12,7 +12,7 @@ import java.time.LocalDate;
 
 @Service
 @RequiredArgsConstructor
-public class CrearTareaCasoUso {
+public class CrearTareasCasoUso {
 
     private final TareaRepositorioPuerto repositorioTarea;
     private final ProyectoRepositorioPuerto repositorioProyecto;
