@@ -27,9 +27,12 @@ public class CrearTareasCasoUso {
         Proyecto proyecto = repositorioProyecto.buscarPorId(proyectoId)
                 .orElseThrow(() -> new RuntimeException("Proyecto no encontrado"));
 
-        boolean esPropietario = proyecto.getPropietarioId().equals(usuario.getId());
-        boolean esMiembro = proyecto.getIdsMiembros().contains(usuario.getId());
+        String propietarioId = String.valueOf(proyecto.getPropietarioId());
+        String usuarioId = String.valueOf(usuario.getId());
 
+        boolean esPropietario = propietarioId.equals(usuarioId);
+        boolean esMiembro = proyecto.getIdsMiembros().stream()
+                .anyMatch(m -> String.valueOf(m).equals(usuarioId));
         if (!esPropietario && !esMiembro) {
             throw new AccessDeniedException("No tienes permiso para crear tareas en este proyecto");
         }

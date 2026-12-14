@@ -14,7 +14,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/proyectos")
 @RequiredArgsConstructor
-public class ProyectoControlador {
+public class ProyectoController {
 
     private final CrearProyectoCasoUso crearProyectoCasoUso;
     private final ListarProyectosCasoUso listarProyectosCasoUso;
